@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@keyframes fade-in-translate {
+  from {
+    opacity: 0;
+    transform: translate(var(--fade-from-x, 0), var(--fade-from-y, 16px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* Base animation */
+.fade-in {
+  --fade-from-x: 0;
+  --fade-from-y: 16px;
+  --fade-duration: 0.6s;
+  --fade-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fade-delay: 0ms;
+
+  /* Estado inicial explícito */
+  opacity: 0;
+  transform: translate(var(--fade-from-x), var(--fade-from-y));
+
+  animation: fade-in-translate var(--fade-duration) var(--fade-ease) var(--fade-delay) both;
+}
+
+/* Translate direction helpers */
+.fade-up {
+  --fade-from-y: 16px;
+  --fade-from-x: 0;
+}
+
+.fade-down {
+  --fade-from-y: -16px;
+  --fade-from-x: 0;
+}
+
+.fade-left {
+  --fade-from-x: -16px;
+  --fade-from-y: 0;
+}
+
+.fade-right {
+  --fade-from-x: 16px;
+  --fade-from-y: 0;
+}
+
+/* Animation delay helpers */
+
+.anim-delay-200 {
+  --fade-delay: 200ms;
+}
+.anim-delay-400 {
+  --fade-delay: 400ms;
+}
+.anim-delay-600 {
+  --fade-delay: 600ms;
+}
+.anim-delay-800 {
+  --fade-delay: 800ms;
+}
+
+/* --------------------------------------------
+   Hover Scale
+--------------------------------------------- */
+
+.hover-scale {
+  --hover-scale: 1.03;
+  --hover-duration: 200ms;
+  --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  transition: transform var(--hover-duration) var(--hover-ease);
+}
+
+.hover-scale:hover {
+  transform: scale(var(--hover-scale));
+}
+
+/* Opcionales de tamaño */
+.hover-scale-sm {
+  --hover-scale: 1.02;
+}
+.hover-scale-md {
+  --hover-scale: 1.05;
+}
+.hover-scale-lg {
+  --hover-scale: 1.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hover-scale {
+    transition: none;
+  }
+
+  .hover-scale:hover {
+    transform: none;
+  }
+}
