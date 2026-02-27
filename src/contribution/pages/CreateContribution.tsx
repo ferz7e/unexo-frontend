@@ -162,7 +162,7 @@ export default function CreateContribution() {
   return (
     <Flex
       w="100%"
-      h="calc(100dvh - 144px)"
+      h={{ base: "100%", lg: "calc(100dvh - 144px)" }}
       maxW="1240px"
       direction={{ base: "column", lg: "row" }}
       align="center"

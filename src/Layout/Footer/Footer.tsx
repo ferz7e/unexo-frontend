@@ -39,7 +39,7 @@ export const Footer = () => {
             </a>
             <Button colorPalette="blue">
               <a href={SOCIAL_LINKS.advertise} target="_blank" rel="noopener noreferrer">
-                Anunciá tu negocio gratis
+                Anunciá tu negocio en nuestra app
               </a>
             </Button>
           </Flex>
