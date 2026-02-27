@@ -49,7 +49,7 @@ const FAQS_DATA: FaqItemData[] = [
     value: "6",
     question: "¿Quién creó Unexo y cómo puedo ponerme en contacto?",
     answer:
-      'Unexo fue desarrollado por Protolab, un estudio especializado en desarrollo de software. Podés encontrar más detalles en la sección "Nosotros" dentro de la plataforma.',
+      "Unexo fue desarrollado por estudiantes de Sistemas y Programación Web de la Universidad Nacional de San Juan, con el apoyo del CTE de la UNSJ (Centro Tecnológico Educativo)",
   },
   {
     value: "7",

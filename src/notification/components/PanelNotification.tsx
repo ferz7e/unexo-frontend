@@ -93,7 +93,7 @@ export const PanelNotification = () => {
               <Flex key={n.id} py="1" px="2" gap="4" align="center" justify="space-between" bg={bg} borderRadius="md">
                 <Flex gap="4" align="center">
                   <Icon as={IconComponent} boxSize="4" color={color} />
-                  <Text color="fg" fontSize={{ base: "sm", md: "md" }}>
+                  <Text color="black" fontSize={{ base: "sm", md: "md" }}>
                     {n.message}
                   </Text>
                 </Flex>

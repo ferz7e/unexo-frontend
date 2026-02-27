@@ -50,6 +50,7 @@ export default function AvatarMenu() {
         <Menu.Positioner>
           <Menu.Content boxShadow="none" border="1px solid" borderColor="border">
             {/* SECCIÓN: Navegación Responsive (Solo visible en móviles) */}
+
             <Menu.Item
               justifyContent="end"
               display={{ base: "inline-flex", lg: "none" }}
@@ -64,10 +65,12 @@ export default function AvatarMenu() {
               display={{ base: "inline-flex", lg: "none" }}
               value="upload"
               cursor="pointer"
+              color="blue.600"
               onSelect={() => handleNavigation("/contribution/create")}>
-              Sube un aporte
+              Publicá un aporte
             </Menu.Item>
 
+            <Menu.Separator display={{ base: "block", lg: "none" }} />
             {/* SECCIÓN: Gestión de Perfil Estándar */}
             <Menu.Item
               justifyContent="end"

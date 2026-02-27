@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Flex, Text, Button, Image, Heading } from "@chakra-ui/react";
+import { useAuth } from "../../auth/stores/useAuth";
 
 /** * TYPES & INTERFACES
  */
@@ -72,6 +73,9 @@ const StepCard = ({ img, title, description, alt }: StepProps) => (
  * Sección principal que renderiza el encabezado, la lista de pasos y el CTA.
  */
 export const CardSection = () => {
+  const user = useAuth((state) => state.user);
+  const ctaLink = user ? "/contribution/create" : "/auth/register";
+
   return (
     <Flex as="section" direction="column" align="center" gap={{ base: "4", md: "8" }}>
       {/* Título de la sección */}
@@ -93,7 +97,7 @@ export const CardSection = () => {
 
       {/* Botón de llamado a la acción (CTA) */}
       <Button asChild colorPalette="blue" w="fit-content">
-        <Link to="/auth/register">Empieza a ganar dinero</Link>
+        <Link to={ctaLink}>Empieza a ganar dinero</Link>
       </Button>
     </Flex>
   );

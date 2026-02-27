@@ -12,13 +12,14 @@ import { IoMdCloudUpload } from "react-icons/io";
 export const HeroSection = () => {
   // Navegación programática (React Router)
   const navigate = useNavigate();
-  // Usuario autenticado (null si no hay sesión activa)
-  const { user } = useAuth();
+  // Solo necesitamos saber si existe sesión activa
+  const hasSession = useAuth((state) => Boolean(state.user));
+  const registerLink = hasSession ? "/user/dashboard" : "/auth/register";
 
   // Función reutilizable para verificar si hay sesión activa
   const handleRequireAuth = (e?: React.MouseEvent) => {
     // Si no hay usuario logueado
-    if (!user) {
+    if (!hasSession) {
       // Evita acciones por defecto (ej: abrir el modal)
       e?.preventDefault();
 
@@ -36,6 +37,7 @@ export const HeroSection = () => {
   return (
     <Flex
       as="section"
+      marginBottom={{ base: "0", md: "8" }}
       h={{ base: "auto", lg: "540px" }}
       maxW="1240px"
       direction={{ base: "column", lg: "row" }}
@@ -48,26 +50,21 @@ export const HeroSection = () => {
         flex="1"
         align={{ base: "center", lg: "flex-start" }}
         textAlign={{ base: "center", lg: "left" }}
-        gap={{ base: "4", md: "12" }}>
+        gap={{ base: "4", md: "8" }}>
         <Heading
           className="fade-in fade-up anim-delay-200"
           as="h1"
-          size={{ base: "4xl", md: "5xl", lg: "7xl" }}
-          lineHeight=".9"
+          size={{ base: "4xl", md: "5xl", lg: "6xl" }}
+          lineHeight="1"
           fontWeight="bold">
-          Entre{" "}
+          La{" "}
           <Text as="span" color="blue.600">
-            todos
+            red social
           </Text>{" "}
-          podemos hacer que{" "}
+          académica que une a estudiantes de la{" "}
           <Text as="span" color="blue.600">
-            estudiar
-          </Text>{" "}
-          sea más{" "}
-          <Text as="span" color="blue.600">
-            fácil
+            Universidad Nacional de San Juan.
           </Text>
-          .
         </Heading>
 
         <Text
@@ -75,11 +72,7 @@ export const HeroSection = () => {
           fontSize={{ base: "sm", md: "md", lg: "lg" }}
           color="fg.muted"
           lineHeight="1.4">
-          Subí y descargá material útil y ayudá a otros estudiantes como vos. Unexo es la red académica colaborativa
-          para estudiantes de la{" "}
-          <Text as="span" color="blue.600" fontWeight="semibold">
-            Universidad Nacional de San Juan
-          </Text>
+          Compartí material, debatí ideas y conectá con otros estudiantes de manera independiente y colaborativa.
         </Text>
 
         {/* ACCIONES PRINCIPALES */}
@@ -87,10 +80,9 @@ export const HeroSection = () => {
           <Button
             className="fade-in fade-up anim-delay-600"
             size={{ base: "xs", md: "md" }}
-            variant="subtle"
             colorPalette="blue"
             asChild>
-            <Link to="/filter/search">Explorar</Link>
+            <Link to={registerLink}>Registrate</Link>
           </Button>
 
           <Button

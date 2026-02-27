@@ -38,7 +38,7 @@ export const NavbarAuthenticate = () => {
 
           <RouterLink to="/contribution/create">
             <Button display={desktopDisplay} colorPalette="blue" size="md">
-              Sube un aporte
+              Publicá un aporte
             </Button>
           </RouterLink>
 

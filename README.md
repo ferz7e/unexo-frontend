@@ -2,7 +2,7 @@
 
 **Nombre:** unexo_new_frontend  
 **Tipo:** Frontend React + TypeScript + Vite  
-**Versión del proyecto:** 1.0.0  
+**Versión del proyecto:** 1.1.1  
 **Build tool:** Vite
 
 ---

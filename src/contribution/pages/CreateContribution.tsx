@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
+import { Link } from "react-router-dom";
 
 import {
   Flex,
@@ -14,6 +15,8 @@ import {
   Select,
   createListCollection,
   Button,
+  Text,
+  Checkbox,
 } from "@chakra-ui/react";
 import { ToggleTip } from "../../components/ui/toggle-tip";
 import { toaster } from "../../components/ui/toaster";
@@ -36,6 +39,7 @@ type InputCreateContribution = {
   degreeId: number;
   yearId: number;
   subjectId: number;
+  acceptedTerms: boolean;
 };
 
 export default function CreateContribution() {
@@ -100,7 +104,18 @@ export default function CreateContribution() {
       rules={{ required: "Campo obligatorio" }}
       render={({ field }) => (
         <Field.Root w="100%">
-          <Field.Label>{label}</Field.Label>
+          <Field.Label>
+            {label}
+            {errors[name]?.message && (
+              <Box position="relative">
+                <ToggleTip content={errors[name]?.message}>
+                  <IconButton variant="ghost" color="red.500" size="2xs" borderRadius="full">
+                    <LuInfo />
+                  </IconButton>
+                </ToggleTip>
+              </Box>
+            )}
+          </Field.Label>
           <Select.Root
             collection={collection}
             value={field.value ? [field.value.toString()] : []}
@@ -139,15 +154,6 @@ export default function CreateContribution() {
               </Select.Positioner>
             </Portal>
           </Select.Root>
-          {errors[name]?.message && (
-            <Box position="relative" mt={1}>
-              <ToggleTip content={errors[name]?.message}>
-                <IconButton variant="ghost" color="red.500" size="2xs" borderRadius="full">
-                  <LuInfo />
-                </IconButton>
-              </ToggleTip>
-            </Box>
-          )}
         </Field.Root>
       )}
     />
@@ -176,7 +182,7 @@ export default function CreateContribution() {
           onSubmit={handleSubmit(onSubmit)}
           borderRadius="md">
           <Heading p="4" as="h2" size={{ base: "3xl", md: "4xl" }} textAlign="center">
-            Nuevo aporte
+            Publicá tu aporte
           </Heading>
 
           {/* Título */}
@@ -280,6 +286,42 @@ export default function CreateContribution() {
               !watch("yearId"),
             )}
           </Flex>
+          {/* aca el checkbox */}
+          <Controller
+            control={control}
+            name="acceptedTerms"
+            defaultValue={false}
+            rules={{ required: "Debes aceptar los términos y condiciones" }}
+            render={({ field, fieldState }) => (
+              <Field.Root invalid={!!fieldState.error} w="100%">
+                <Checkbox.Root
+                  checked={field.value}
+                  onCheckedChange={(details) => field.onChange(Boolean(details.checked))}>
+                  <Checkbox.HiddenInput />
+                  <Checkbox.Control />
+                  <Checkbox.Label>
+                    <Text as="span" fontSize="xs" color="fg.muted">
+                      El usuario es responsable por el material académico que sube según los{" "}
+                    </Text>
+                    <Link to="/terms">
+                      <Text as="span" color="blue.500" _hover={{ color: "blue.600" }} cursor="pointer" fontSize="xs">
+                        Términos y Condiciones
+                      </Text>
+                    </Link>
+                    <Text as="span" fontSize="xs" color="fg.muted">
+                      {" "}
+                      de la web.
+                    </Text>
+                  </Checkbox.Label>
+                </Checkbox.Root>
+                {fieldState.error?.message && (
+                  <Text mt="1" fontSize="2xs" color="red.500">
+                    {fieldState.error.message}
+                  </Text>
+                )}
+              </Field.Root>
+            )}
+          />
 
           <Button
             mt="4"

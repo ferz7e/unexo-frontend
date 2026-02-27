@@ -62,7 +62,7 @@ export const SuccessRegister = () => {
   };
 
   return (
-    <Flex w="100%" h="100%" gap="4" maxW="1240px" direction="column" align="center" justify="center">
+    <Flex w="100%" h="calc(100dvh - 144px)" maxW="1240px" gap="4" direction="column" align="center" justify="center">
       {/* Icono de confirmación de registro */}
       <Icon as={FaCheckCircle} color="fg.success" boxSize="40px" />
 
