@@ -5,7 +5,7 @@ import { App } from "./App";
 import { Provider } from "./components/ui/provider";
 import axios from "axios";
 
-// CONFIGURACIÓN GLOBAL
+// Configuración global
 axios.defaults.withCredentials = true; // agregue esta configuración para que la backend reconezca los credenciales de axios
 
 createRoot(document.getElementById("root")!).render(
@@ -13,5 +13,5 @@ createRoot(document.getElementById("root")!).render(
     <SessionProvider>
       <App />
     </SessionProvider>
-  </Provider>
+  </Provider>,
 );
